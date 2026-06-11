@@ -12,7 +12,7 @@ export function getDisplay(pressed: string, current: string): string {
     return pressed;
   }
 
-  const currentWithoutDecimalPoint = current.replace(".", "");
+  const currentWithoutDecimalPoint = current.replace(".", "").replace("-", "");
 
   // 小数点を除いた桁数が8未満か確認
   if (currentWithoutDecimalPoint.length < 8) {
@@ -32,7 +32,7 @@ export function formatResult(result: number): string {
   let resultText = String(result);
 
   //小数点を除いて8桁超えたら指数表示
-  if (resultText.replace(".", "").length > 8) {
+  if (resultText.replace(".", "").replace("-", "").length > 8) {
     return result.toExponential(7);
   }
 

@@ -18,7 +18,7 @@ let current = "0"; //現在、入力している数字
 let previous = ""; //前の数値
 let operator = ""; //記号〔演算子〕
 let expression = ""; //履歴用
-let isAfterCalulation = false; //計算直後かどうかを管理する
+let isAfterCalulator = false; //計算直後かどうかを管理する
 
 // 各ボタンにクリックイベントをつける
 buttons.forEach((button) => {
@@ -43,7 +43,7 @@ buttons.forEach((button) => {
     // 最初の”-”は負数のマイナス記号
     if (
       inputValue === "-" &&
-      current === "0" &&
+      (current === "" || current === "0") &&
       previous === "" &&
       operator === ""
     ) {
@@ -89,7 +89,7 @@ buttons.forEach((button) => {
       previous = "";
       operator = "";
       display.textContent = current;
-      isAfterCalulation = true;
+      isAfterCalulator = true;
       return;
     }
 
@@ -134,17 +134,28 @@ buttons.forEach((button) => {
 
     // C：状態をすべて初期化
     if (inputValue === "C") {
-      current = "0";
+      current = "";
       previous = "";
       operator = "";
       expression = "";
-      display.textContent = current;
+      isAfterCalulator = false;
+      display.textContent = "0";
 
       const historyList = document.getElementById(
         "history-list"
       ) as HTMLUListElement;
       historyList.innerHTML = "";
       return;
+    }
+
+    // 初期状態では小数点を無視する
+    if (
+      inputValue === "." &&
+      current === "" &&
+      previous === "" &&
+      operator === ""
+    ) {
+      return (display.textContent = "0");
     }
 
     // 小数点の重複入力を防ぐ
@@ -156,9 +167,9 @@ buttons.forEach((button) => {
     }
 
     // 計算直後に数字が押されたら新しい入力を開始
-    if (isAfterCalulation && current !== "-") {
+    if (isAfterCalulator && current !== "-") {
       current = "0";
-      isAfterCalulation = false;
+      isAfterCalulator = false;
     }
 
     // ディスプレイ表示を更新
